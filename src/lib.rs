@@ -39,6 +39,7 @@ fn fc_power_status(psu: &mut Ka3005p) -> Result<Option<String>> {
     Ok(Some(s))
 }
 
+// TODO: Implement function
 impl CustomCommand {
     pub fn enum_to_func(&self) -> FnCustomCommand {
         match self {
@@ -47,3 +48,13 @@ impl CustomCommand {
         }
     }
 }
+
+// trait Runnable {
+//     fn run();
+// }
+//
+// impl Runnable for CustomCommand {
+//     fn run() {
+//         todo!()
+//     }
+// }
