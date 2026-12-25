@@ -63,13 +63,28 @@ fn psu_init() -> Result<Ka3005p, Error> {
     }
 }
 
+
 fn main() -> Result<()> {
     human_panic::setup_panic!();
 
-    let mut psu = psu_init()?;
+    // setup IPC
+    // this should prob be async?
+    // poll IPC for 1s
+
+    loop {
+        if let Err(e) = run() {
+            //eprintln!("{}", e);
+        }
+    }
+}  
+fn run() -> Result<()> {
+
 
     let listener = ipc_init(SOCKET_NAME)?;
+    let mut psu = psu_init()?;
+
     eprintln!("Server running at {SOCKET_NAME}");
+
     for mut conn in listener
         .incoming()
         .filter_map(|conn| {
